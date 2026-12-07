@@ -118,3 +118,7 @@ select.in{appearance:auto}
 .opt{min-height:44px;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 12px;cursor:pointer}
 .opt.ok{background:var(--poi);border-color:var(--poi);color:#fff}
 .opt.ko{border-color:var(--route);box-shadow:inset 0 0 0 2px var(--route)}
+.edit{border-color:var(--base)}
+.stepedit{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
+.dayrow{border-top:1px solid var(--line);padding-top:8px;display:grid;gap:6px}
+.exprow .rowbtn{flex:1}

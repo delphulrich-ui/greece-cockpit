@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import days from './data/days'
-import places from './data/places.json'
+import { days, places, applyPlan } from './lib/plan'
 import { useStore, setItem, val, watchLocalChanges } from './lib/store'
 import { createSync } from './lib/sync'
 import { dayDate, fmtDate, fmtMin, todayIndex } from './lib/util'
@@ -25,12 +24,13 @@ function initialDay(start) {
 
 export default function App() {
   const state = useStore()
+  applyPlan(state)
   const start = val(state, 'start', '')
   const [view, setView] = useState('sommaire')
   const [dayIndex, setDayIndex] = useState(() => initialDay(start))
   const [open, setOpen] = useState(-1)
   const [syncStatus, setSyncStatus] = useState('off')
-  const day = days[dayIndex]
+  const day = days[Math.min(dayIndex, days.length - 1)]
   const tabsRef = useRef(null)
 
   useEffect(() => {
