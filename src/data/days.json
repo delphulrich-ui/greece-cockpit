@@ -1,0 +1,538 @@
+[
+ {
+  "id": "jour-1",
+  "tab": "Jour 1",
+  "short": "Arrivée",
+  "title": "Arrivée à Athènes",
+  "subtitle": "Vol, transfert au centre et première soirée dans la Plaka.",
+  "km": 35,
+  "drive": "40 min",
+  "driveLabel": "transfert",
+  "night": "Athènes",
+  "minPad": 6,
+  "path": [
+   [
+    23.944,
+    37.936
+   ],
+   [
+    23.8,
+    37.95
+   ],
+   [
+    23.73,
+    37.972
+   ]
+  ],
+  "steps": [
+   {
+    "time": "Matin",
+    "title": "Vol vers Athènes",
+    "text": "Paris, Beauvais ou Lille. Environ 3 h 20 de vol selon l'aéroport : horaires à confirmer.",
+    "place": "ath"
+   },
+   {
+    "time": "Midi",
+    "title": "Transfert vers la Plaka",
+    "text": "Métro ligne 3 jusqu'à Syntagma ou Monastiraki, ou taxi. La voiture sera récupérée le jour 3.",
+    "place": "athenes"
+   },
+   {
+    "time": "Soir",
+    "title": "Balade dans la Plaka et dîner",
+    "text": "Ruelles piétonnes au pied de l'Acropole illuminée.",
+    "place": "athenes"
+   }
+  ]
+ },
+ {
+  "id": "jour-2",
+  "tab": "Jour 2",
+  "short": "Acropole",
+  "title": "Acropole et centre antique",
+  "subtitle": "Journée à pied dans Athènes.",
+  "km": 4,
+  "drive": "à pied",
+  "driveLabel": "déplacements",
+  "night": "Athènes",
+  "minPad": 0.5,
+  "path": [
+   [
+    23.73,
+    37.972
+   ],
+   [
+    23.7257,
+    37.9715
+   ],
+   [
+    23.7285,
+    37.9685
+   ],
+   [
+    23.73,
+    37.972
+   ],
+   [
+    23.722,
+    37.9747
+   ],
+   [
+    23.7255,
+    37.976
+   ],
+   [
+    23.73,
+    37.972
+   ]
+  ],
+  "steps": [
+   {
+    "time": "8 h 30",
+    "title": "Acropole",
+    "text": "Monter dès l'ouverture, pendant que les enfants ont de l'énergie.",
+    "place": "acropole"
+   },
+   {
+    "time": "11 h 30",
+    "title": "Musée de l'Acropole",
+    "text": "Visite plus courte, avec pause café en terrasse.",
+    "place": "musee"
+   },
+   {
+    "time": "13 h 30",
+    "title": "Déjeuner dans la Plaka",
+    "text": "Taverne tranquille, repos en début d'après-midi.",
+    "place": "athenes"
+   },
+   {
+    "time": "15 h 30",
+    "title": "Agora antique",
+    "text": "Temple d'Héphaïstos et jardin à l'ombre.",
+    "place": "agora"
+   },
+   {
+    "time": "17 h 30",
+    "title": "Monastiraki",
+    "text": "Souvlaki, marché et retour à pied.",
+    "place": "monast"
+   }
+  ]
+ },
+ {
+  "id": "jour-3",
+  "tab": "Jour 3",
+  "short": "Vers Nauplie",
+  "title": "D'Athènes à Nauplie",
+  "subtitle": "Retrait de la voiture, Canal de Corinthe et Épidaure.",
+  "km": 190,
+  "drive": "2 h 45",
+  "night": "Nauplie",
+  "minPad": 8,
+  "path": [
+   [
+    23.73,
+    37.972
+   ],
+   [
+    23.55,
+    38
+   ],
+   [
+    23.35,
+    37.99
+   ],
+   [
+    22.983,
+    37.933
+   ],
+   [
+    23.2,
+    37.78
+   ],
+   [
+    23.079,
+    37.596
+   ],
+   [
+    22.99,
+    37.6
+   ],
+   [
+    22.801,
+    37.567
+   ]
+  ],
+  "steps": [
+   {
+    "time": "9 h",
+    "title": "Retrait de la voiture",
+    "text": "Agence en centre-ville ou à l'aéroport. Sièges rehausseurs à vérifier.",
+    "place": "athenes"
+   },
+   {
+    "time": "10 h 30",
+    "title": "Canal de Corinthe",
+    "text": "Arrêt sur le pont pour regarder les parois et un éventuel bateau.",
+    "place": "canal"
+   },
+   {
+    "time": "13 h",
+    "title": "Déjeuner près d'Épidaure",
+    "text": "Taverne dans la campagne d'Argolide.",
+    "place": null
+   },
+   {
+    "time": "14 h 30",
+    "title": "Théâtre d'Épidaure",
+    "text": "Théâtre antique et musée.",
+    "place": "epidaure"
+   },
+   {
+    "time": "17 h",
+    "title": "Arrivée à Nauplie",
+    "text": "Installation et dîner en vieille ville.",
+    "place": "nauplie"
+   }
+  ]
+ },
+ {
+  "id": "jour-4",
+  "tab": "Jour 4",
+  "short": "Mycènes",
+  "title": "Mycènes et Tirynthe",
+  "subtitle": "Deux citadelles de l'âge du bronze, retour à Nauplie en milieu d'après-midi.",
+  "km": 70,
+  "drive": "1 h 20",
+  "night": "Nauplie",
+  "minPad": 8,
+  "path": [
+   [
+    22.801,
+    37.567
+   ],
+   [
+    22.73,
+    37.63
+   ],
+   [
+    22.756,
+    37.731
+   ],
+   [
+    22.76,
+    37.7
+   ],
+   [
+    22.799,
+    37.6
+   ],
+   [
+    22.801,
+    37.567
+   ]
+  ],
+  "steps": [
+   {
+    "time": "9 h",
+    "title": "Mycènes",
+    "text": "Porte des Lions, remparts et tombeau d'Atrée.",
+    "place": "mycenes"
+   },
+   {
+    "time": "12 h 30",
+    "title": "Déjeuner à Mycènes ou Argos",
+    "text": "Pause à l'ombre.",
+    "place": null
+   },
+   {
+    "time": "14 h 30",
+    "title": "Tirynthe",
+    "text": "Murailles cyclopéennes et galeries voûtées.",
+    "place": "tirynthe"
+   },
+   {
+    "time": "16 h 30",
+    "title": "Vieille ville de Nauplie",
+    "text": "Glace, boutiques et front de mer.",
+    "place": "nauplie"
+   }
+  ]
+ },
+ {
+  "id": "jour-5",
+  "tab": "Jour 5",
+  "short": "Nauplie",
+  "title": "Nauplie sans voiture",
+  "subtitle": "Journée détente, rythme libre.",
+  "km": 15,
+  "drive": "30 min",
+  "night": "Nauplie",
+  "minPad": 0.9,
+  "path": [
+   [
+    22.801,
+    37.567
+   ],
+   [
+    22.806,
+    37.563
+   ],
+   [
+    22.801,
+    37.567
+   ],
+   [
+    22.795,
+    37.5647
+   ],
+   [
+    22.783,
+    37.54
+   ],
+   [
+    22.801,
+    37.567
+   ]
+  ],
+  "steps": [
+   {
+    "time": "9 h",
+    "title": "Forteresse du Palamidi",
+    "text": "Montée tôt, vue sur tout le golfe.",
+    "place": "palamidi"
+   },
+   {
+    "time": "12 h",
+    "title": "Port et Bourtzi",
+    "text": "Promenade sur le front de mer, déjeuner de poisson.",
+    "place": "bourtzi"
+   },
+   {
+    "time": "15 h",
+    "title": "Plage de Karathona",
+    "text": "Jeux et baignade éventuelle selon la météo.",
+    "place": "karathona"
+   },
+   {
+    "time": "18 h",
+    "title": "Dîner à Nauplie",
+    "text": "Dernière soirée dans la vieille ville.",
+    "place": "nauplie"
+   }
+  ]
+ },
+ {
+  "id": "jour-6",
+  "tab": "Jour 6",
+  "short": "Vers Delphes",
+  "title": "De Nauplie à Delphes",
+  "subtitle": "Longue étape avec trois arrêts. Dernier changement de base.",
+  "km": 320,
+  "drive": "4 h 15",
+  "night": "Delphes",
+  "minPad": 8,
+  "path": [
+   [
+    22.801,
+    37.567
+   ],
+   [
+    22.73,
+    37.63
+   ],
+   [
+    22.881,
+    37.905
+   ],
+   [
+    23.35,
+    37.99
+   ],
+   [
+    23.32,
+    38.32
+   ],
+   [
+    22.88,
+    38.435
+   ],
+   [
+    22.734,
+    38.389
+   ],
+   [
+    22.67,
+    38.43
+   ],
+   [
+    22.584,
+    38.481
+   ],
+   [
+    22.495,
+    38.48
+   ]
+  ],
+  "steps": [
+   {
+    "time": "8 h 30",
+    "title": "Départ de Nauplie",
+    "text": "Bagages dans la voiture.",
+    "place": "nauplie"
+   },
+   {
+    "time": "9 h 45",
+    "title": "Corinthe antique",
+    "text": "Temple d'Apollon et musée.",
+    "place": "corinthe"
+   },
+   {
+    "time": "13 h",
+    "title": "Monastère d'Osios Loukas",
+    "text": "Mosaïques byzantines. Facultatif.",
+    "place": "osios"
+   },
+   {
+    "time": "16 h 30",
+    "title": "Arachova",
+    "text": "Café et pâtisseries avant la dernière descente.",
+    "place": "arachova"
+   },
+   {
+    "time": "17 h 30",
+    "title": "Arrivée à Delphes",
+    "text": "Installation et dîner.",
+    "place": "delphes"
+   }
+  ]
+ },
+ {
+  "id": "jour-7",
+  "tab": "Jour 7",
+  "short": "Delphes",
+  "title": "Delphes, site et musée",
+  "subtitle": "Journée sans valise autour de la base.",
+  "km": 40,
+  "drive": "40 min",
+  "night": "Delphes",
+  "minPad": 5,
+  "path": [
+   [
+    22.495,
+    38.48
+   ],
+   [
+    22.501,
+    38.4824
+   ],
+   [
+    22.428,
+    38.433
+   ],
+   [
+    22.584,
+    38.481
+   ],
+   [
+    22.495,
+    38.48
+   ]
+  ],
+  "steps": [
+   {
+    "time": "9 h",
+    "title": "Site archéologique de Delphes",
+    "text": "Voie sacrée, théâtre et stade en haut du site.",
+    "place": "site"
+   },
+   {
+    "time": "12 h",
+    "title": "Déjeuner à Itéa",
+    "text": "Poisson face au golfe, jeux sur le front de mer.",
+    "place": "itea"
+   },
+   {
+    "time": "15 h",
+    "title": "Musée de Delphes",
+    "text": "L'Aurige de bronze et le Sphinx des Naxiens. Si non fait le matin.",
+    "place": "site"
+   },
+   {
+    "time": "17 h",
+    "title": "Arachova au coucher du soleil",
+    "text": "Balade dans le village.",
+    "place": "arachova"
+   }
+  ]
+ },
+ {
+  "id": "jour-8",
+  "tab": "Jour 8",
+  "short": "Retour",
+  "title": "Retour à Athènes et vol",
+  "subtitle": "Prévoir une marge confortable avant le vol.",
+  "km": 200,
+  "drive": "2 h 45",
+  "night": "Retour en France",
+  "minPad": 8,
+  "path": [
+   [
+    22.495,
+    38.48
+   ],
+   [
+    22.584,
+    38.481
+   ],
+   [
+    22.875,
+    38.434
+   ],
+   [
+    23.32,
+    38.32
+   ],
+   [
+    23.6,
+    38.1
+   ],
+   [
+    23.944,
+    37.936
+   ]
+  ],
+  "steps": [
+   {
+    "time": "9 h",
+    "title": "Départ de Delphes",
+    "text": "Petit-déjeuner à Delphes ou Arachova.",
+    "place": "delphes"
+   },
+   {
+    "time": "10 h 30",
+    "title": "Livadia, sources de l'Hercyne",
+    "text": "Pause dans le parc et les petites cascades.",
+    "place": "livadia"
+   },
+   {
+    "time": "13 h",
+    "title": "Déjeuner sur la route",
+    "text": "",
+    "place": null
+   },
+   {
+    "time": "14 h 30",
+    "title": "Retour de la voiture à l'aéroport",
+    "text": "Plein de carburant avant la restitution.",
+    "place": "ath"
+   },
+   {
+    "time": "Soir",
+    "title": "Vol vers Paris, Beauvais ou Lille",
+    "text": "Vol de fin de journée conseillé.",
+    "place": "ath"
+   }
+  ]
+ }
+]

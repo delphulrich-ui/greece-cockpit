@@ -1,0 +1,29 @@
+Photos des étapes
+=================
+Déposez ici une photo par lieu, au format JPEG, avec exactement ces noms.
+Format conseillé : 16/9, environ 1200 x 675 pixels, moins de 250 Ko (elles sont gardées pour le mode hors ligne).
+Tant qu'un fichier manque, l'application affiche « Photo à venir ».
+
+ath.jpg  (Aéroport d'Athènes)
+athenes.jpg  (Athènes (Plaka))
+acropole.jpg  (Acropole)
+musee.jpg  (Musée de l'Acropole)
+agora.jpg  (Agora antique)
+monast.jpg  (Monastiraki)
+canal.jpg  (Canal de Corinthe)
+epidaure.jpg  (Théâtre d'Épidaure)
+nauplie.jpg  (Nauplie)
+mycenes.jpg  (Mycènes)
+tirynthe.jpg  (Tirynthe)
+palamidi.jpg  (Forteresse du Palamidi)
+bourtzi.jpg  (Bourtzi)
+karathona.jpg  (Plage de Karathona)
+corinthe.jpg  (Corinthe antique)
+osios.jpg  (Monastère d'Osios Loukas)
+arachova.jpg  (Arachova)
+delphes.jpg  (Delphes)
+site.jpg  (Site et musée de Delphes)
+itea.jpg  (Itéa)
+livadia.jpg  (Livadia)
+
+Pensez à indiquer l'origine et la licence des photos que vous ne prenez pas vous-même.

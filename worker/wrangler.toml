@@ -1,0 +1,12 @@
+name = "greece-cockpit-sync"
+main = "index.js"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "greece-cockpit"
+database_id = "REMPLACER_PAR_L_ID_D1"
+
+[vars]
+# Adresse de l'application (laisser "*" pendant les tests), ex. "https://monuser.gitlab.io"
+ALLOWED_ORIGIN = "*"
