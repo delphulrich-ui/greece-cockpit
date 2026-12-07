@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import days from './data/days.json'
+import days from './data/days'
 import places from './data/places.json'
 import { useStore, setItem, val, watchLocalChanges } from './lib/store'
 import { createSync } from './lib/sync'
 import { dayDate, fmtDate, fmtMin, todayIndex } from './lib/util'
 import MapView from './components/MapView'
+import Weather from './components/Weather'
+import { weatherPoint } from './lib/geo'
 import { StepCard, WazeButton } from './components/Steps'
 import { Carnet, Reglages } from './components/Views'
 import Sommaire from './components/Sommaire'
@@ -95,6 +97,8 @@ export default function App() {
                 <div className="kpi"><b>{day.night}</b><span>nuit</span></div>
               </div>
             </div>
+
+            {dt && <Weather lat={weatherPoint(day).lat} lon={weatherPoint(day).lon} date={dt} where={weatherPoint(day).name} />}
 
             {next ? (
               <div className="card next">
