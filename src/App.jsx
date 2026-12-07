@@ -7,6 +7,7 @@ import { dayDate, fmtDate, fmtMin, todayIndex } from './lib/util'
 import MapView from './components/MapView'
 import { StepCard, WazeButton } from './components/Steps'
 import { Carnet, Reglages } from './components/Views'
+import Sommaire from './components/Sommaire'
 import { NoteField } from './components/Steps'
 
 const sync = createSync((s) => window.dispatchEvent(new CustomEvent('sync-status', { detail: s })))
@@ -127,12 +128,13 @@ export default function App() {
             </div>
           </>
         )}
+        {view === 'sommaire' && <Sommaire state={state} onGoDay={goDay} />}
         {view === 'carnet' && <Carnet state={state} />}
         {view === 'reglages' && <Reglages state={state} syncStatus={syncStatus} onSyncConfig={() => sync.start()} />}
       </main>
 
       <nav className="bar" aria-label="Sections">
-        {[['jour', 'Jour'], ['carnet', 'Carnet'], ['reglages', 'Réglages']].map(([v, l]) => (
+        {[['jour', 'Jour'], ['sommaire', 'Sommaire'], ['carnet', 'Carnet'], ['reglages', 'Réglages']].map(([v, l]) => (
           <button key={v} type="button" aria-current={view === v ? 'page' : undefined} onClick={() => { setView(v); window.scrollTo({ top: 0 }) }}>{l}</button>
         ))}
       </nav>
