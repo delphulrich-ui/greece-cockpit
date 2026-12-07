@@ -3,6 +3,7 @@ import places from '../data/places.json'
 import { setItem, val } from '../lib/store'
 import { dots, fmtMin } from '../lib/util'
 import { wazeUrl } from '../lib/geo'
+import { practical, quiz, CHECK_NOTE } from '../data/extra'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -80,6 +81,8 @@ export function StepCard({ day, index, step, state, isNext, open, onToggleOpen, 
           )}
           {p?.tip && <div className="tip">{p.tip}</div>}
           {p && <WazeButton placeId={p.id} lodging={lodging} />}
+          {p && practical[p.id] && <Practical info={practical[p.id]} />}
+          {p && quiz[p.id] && <Quiz placeId={p.id} questions={quiz[p.id]} best={val(state, `quiz:${p.id}`, null)} />}
           {p?.type === 'base' && (
             <LodgingField baseId={p.id} value={lodging} />
           )}
@@ -104,5 +107,63 @@ export function LodgingField({ baseId, value, label = "Adresse de l'hébergement
         onBlur={() => { clearTimeout(timer.current); if (text !== value) setItem(`lodging:${baseId}`, text) }}
       />
     </div>
+  )
+}
+
+export function Practical({ info }) {
+  return (
+    <details className="fold">
+      <summary>Fiche pratique</summary>
+      <dl className="prac">
+        <dt>Meilleur moment</dt><dd>{info.best}</dd>
+        <dt>Avec les enfants</dt><dd>{info.kids}</dd>
+        <dt>Accès</dt><dd>{info.access}</dd>
+      </dl>
+      {info.link && <a className="btn" href={info.link.url} target="_blank" rel="noopener noreferrer">{info.link.label}</a>}
+      {info.link && <p className="note">{CHECK_NOTE}</p>}
+    </details>
+  )
+}
+
+export function Quiz({ placeId, questions, best }) {
+  const [i, setI] = useState(-1) // -1 : accueil, questions.length : fin
+  const [pick, setPick] = useState(null)
+  const [score, setScore] = useState(0)
+  const q = questions[i]
+  const start = () => { setI(0); setPick(null); setScore(0) }
+  const choose = (k) => { if (pick === null) { setPick(k); if (k === q.answer) setScore((x) => x + 1) } }
+  const next = () => {
+    const last = i + 1 >= questions.length
+    if (last) {
+      const final = score
+      if (!best || final >= best.s) setItem(`quiz:${placeId}`, { s: final, n: questions.length })
+    }
+    setI(i + 1); setPick(null)
+  }
+  return (
+    <details className="fold">
+      <summary>Mini-quiz{best ? ` · meilleur score ${best.s}/${best.n}` : ''}</summary>
+      {i === -1 && <button type="button" className="btn pri" onClick={start}>{best ? 'Rejouer' : 'Commencer'} ({questions.length} questions)</button>}
+      {q && (
+        <div className="quiz">
+          <p className="qq"><b>Question {i + 1}/{questions.length}</b> · {q.question}</p>
+          {q.options.map((o, k) => (
+            <button key={k} type="button" className={`opt${pick !== null && k === q.answer ? ' ok' : ''}${pick === k && k !== q.answer ? ' ko' : ''}`} aria-pressed={pick === k} onClick={() => choose(k)}>{o}</button>
+          ))}
+          {pick !== null && (
+            <>
+              <p className="note" role="status">{pick === q.answer ? 'Bravo ! ' : 'Pas tout à fait. '}{q.why}</p>
+              <button type="button" className="btn pri" onClick={next}>{i + 1 >= questions.length ? 'Voir le score' : 'Question suivante'}</button>
+            </>
+          )}
+        </div>
+      )}
+      {i >= questions.length && (
+        <div className="quiz">
+          <p className="qq"><b>Score : {score}/{questions.length}</b>{score === questions.length ? ' · parfait !' : ''}</p>
+          <button type="button" className="btn" onClick={start}>Rejouer</button>
+        </div>
+      )}
+    </details>
   )
 }

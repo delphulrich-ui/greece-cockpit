@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import days from '../data/days.json'
+import days from '../data/days'
 import { setItem, val, pendingCount } from '../lib/store'
 import { getConfig, saveConfig } from '../lib/sync'
 import { LodgingField, NoteField } from './Steps'
+import { Depenses, Documents } from './CarnetExtras'
 
 const BASES = [
   { id: 'athenes', name: 'Athènes', days: 'Jours 1 à 2', nights: '2 nuits' },
@@ -22,6 +23,8 @@ export function Carnet({ state }) {
   })
   return (
     <>
+      <Depenses state={state} />
+      <Documents state={state} />
       <div className="card sec">
         <h3>Carnet libre</h3>
         <NoteField id="free" name="note:libre" label="Notes" placeholder="Adresses, réservations, idées…" value={val(state, 'note:libre', '')} />

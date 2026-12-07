@@ -1,9 +1,11 @@
 import { useMemo, useRef, useState } from 'react'
-import days from '../data/days.json'
+import days from '../data/days'
 import places from '../data/places.json'
 import { val } from '../lib/store'
 import { LAND, X, Y, pointsOf, fitBox } from '../lib/geo'
-import { dayDate, fmtDate, fmtMin } from '../lib/util'
+import { dayDate, fmtDate, fmtMin, todayIndex } from '../lib/util'
+import Weather from './Weather'
+import { weatherPoint } from '../lib/geo'
 import { WazeButton } from './Steps'
 
 const COLORS = { air: 'var(--air)', base: 'var(--base)', poi: 'var(--poi)' }
@@ -151,8 +153,31 @@ export default function Sommaire({ state, onGoDay }) {
   const p = sel ? places[sel] : null
   const inDays = sel ? days.map((d, i) => [d, i]).filter(([d]) => d.steps.some((s) => s.place === sel)) : []
 
+  const t = todayIndex(start)
+  const todayDay = t >= 0 && t < days.length ? days[t] : null
+  const todayNext = todayDay ? todayDay.steps.findIndex((s, i) => !val(state, `done:${todayDay.id}:${i}`, false)) : -1
+  const wp = todayDay ? weatherPoint(todayDay) : null
+
   return (
     <>
+      <div className="card today">
+        <span className="lbl">Aujourd'hui</span>
+        {!start && <><h3>Date de départ non renseignée</h3><p className="note">Indiquez le premier jour dans Réglages : l'application affichera ici la journée en cours, la prochaine étape et la météo.</p></>}
+        {start && t < 0 && <><h3>J-{-t} avant le départ</h3><p className="note">Jour 1 : {fmtDate(dayDate(start, 0))}</p></>}
+        {start && t >= days.length && <><h3>Voyage terminé</h3><p className="note">Bon retour ! Les notes, dépenses et documents restent dans le Carnet.</p></>}
+        {todayDay && (
+          <>
+            <h3>{todayDay.tab} · {todayDay.title}</h3>
+            <p className="note">{fmtDate(dayDate(start, t))} · {todayDay.km} km · nuit : {todayDay.night}</p>
+            {todayNext >= 0
+              ? <p><b>Prochaine étape :</b> {todayDay.steps[todayNext].time} · {todayDay.steps[todayNext].title}</p>
+              : <p><b>Toutes les étapes du jour sont faites.</b></p>}
+            <button type="button" className="btn pri" onClick={() => onGoDay(t)}>Ouvrir la journée</button>
+          </>
+        )}
+      </div>
+      {todayDay && <Weather lat={wp.lat} lon={wp.lon} date={dayDate(start, t)} where={wp.name} />}
+
       <div className="card dayhead">
         <h2>Sommaire du voyage</h2>
         <p>{dStart ? `${fmtDate(dStart)} → ${fmtDate(dEnd)}` : 'Grèce continentale · fin avril'}</p>

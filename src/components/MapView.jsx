@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { LAND, X, Y, pointsOf, fitBox } from '../lib/geo'
 import places from '../data/places.json'
-import days from '../data/days.json'
+import days from '../data/days'
 
 const COLORS = { air: 'var(--air)', base: 'var(--base)', poi: 'var(--poi)' }
 const LABEL = { r: [1, 5, 'start'], l: [-1, 5, 'end'], t: [0, -1, 'middle'], b: [0, 1, 'middle'] }
