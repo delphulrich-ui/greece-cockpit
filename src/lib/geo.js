@@ -1,5 +1,5 @@
 import greece from '../data/greece.json'
-import places from '../data/places.json'
+import { places, hasCoords } from './plan'
 
 // Projection simple : 100 unités par degré de latitude, longitude corrigée à ~38° N.
 export const X = (lon) => (lon - 19) * 79
@@ -29,7 +29,7 @@ export const wazeUrl = (query) =>
 
 // Point de référence de la météo d'une journée : premier site visité, sinon premier lieu de l'étape.
 export function weatherPoint(day) {
-  const ps = day.steps.map((s) => s.place && places[s.place]).filter(Boolean)
+  const ps = day.steps.map((s) => s.place && places[s.place]).filter(hasCoords)
   const p = ps.find((x) => x.type === 'poi') || ps[0]
-  return p ? { lat: p.lat, lon: p.lon, name: p.name } : { lat: day.path[0][1], lon: day.path[0][0], name: day.night }
+  return p ? { lat: p.lat, lon: p.lon, name: p.name } : { lat: day.path[0][1], lon: day.path[0][0], name: day.night || day.title }
 }
