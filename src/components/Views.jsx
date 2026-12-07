@@ -1,15 +1,11 @@
 import { useEffect, useState } from 'react'
-import days from '../data/days'
+import { days, basesOf } from '../lib/plan'
+import PlanEditor from './PlanEditor'
 import { setItem, val, pendingCount } from '../lib/store'
 import { getConfig, saveConfig } from '../lib/sync'
 import { LodgingField, NoteField } from './Steps'
 import { Depenses, Documents } from './CarnetExtras'
 
-const BASES = [
-  { id: 'athenes', name: 'Athènes', days: 'Jours 1 à 2', nights: '2 nuits' },
-  { id: 'nauplie', name: 'Nauplie', days: 'Jours 3 à 5', nights: '3 nuits' },
-  { id: 'delphes', name: 'Delphes', days: 'Jours 6 à 7', nights: '2 nuits' },
-]
 
 export function Carnet({ state }) {
   const items = []
@@ -64,6 +60,7 @@ export function Reglages({ state, syncStatus, onSyncConfig }) {
     return () => window.removeEventListener('beforeinstallprompt', h)
   }, [])
   const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone
+  const BASES = basesOf().map((b) => ({ ...b, days: b.first === b.last ? `Jour ${b.first + 1}` : `Jours ${b.first + 1} à ${b.last + 1}`, nights: `${b.nights} nuit${b.nights > 1 ? 's' : ''}` }))
   const total = days.reduce((a, d) => a + d.km, 0)
   const pending = pendingCount(state)
 
@@ -77,6 +74,8 @@ export function Reglages({ state, syncStatus, onSyncConfig }) {
         </div>
         <p className="note">Avec la date, l'application ouvre automatiquement la bonne journée pendant le voyage. La Pâque orthodoxe tombe en 2027 le 2 mai : vérifiez les fermetures de sites en Semaine sainte.</p>
       </div>
+
+      <PlanEditor />
 
       <div className="card sec">
         <h3>Hébergements</h3>

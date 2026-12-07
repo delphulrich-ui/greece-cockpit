@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { days, places, hasCoords } from '../lib/plan'
 import { LAND, X, Y, pointsOf, fitBox } from '../lib/geo'
-import places from '../data/places.json'
-import days from '../data/days'
 
 const COLORS = { air: 'var(--air)', base: 'var(--base)', poi: 'var(--poi)' }
 const LABEL = { r: [1, 5, 'start'], l: [-1, 5, 'end'], t: [0, -1, 'middle'], b: [0, 1, 'middle'] }
@@ -31,12 +30,12 @@ function useTweenBox(target) {
 
 export default function MapView({ day, dayIndex, nextPlace, donePlaces, onPick }) {
   const target = useMemo(() => {
-    const coords = [...day.path, ...day.steps.filter((s) => s.place).map((s) => [places[s.place].lon, places[s.place].lat])]
+    const coords = [...day.path, ...day.steps.filter((s) => hasCoords(places[s.place])).map((s) => [places[s.place].lon, places[s.place].lat])]
     return fitBox(coords, day.minPad || 8)
   }, [day])
   const box = useTweenBox(target)
   const k = box.w / 800
-  const shown = [...new Set(day.steps.map((s) => s.place).filter(Boolean))]
+  const shown = [...new Set(day.steps.map((s) => s.place).filter((id) => hasCoords(places[id])))]
 
   return (
     <div className="mapwrap">

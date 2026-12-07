@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import days from '../data/days'
+import { days } from '../lib/plan'
 import { setItem } from '../lib/store'
 import { CATS, newId, listExpenses, listDocs, eur, putFile, getFile, delFile } from '../lib/finance'
 import { todayIndex } from '../lib/util'

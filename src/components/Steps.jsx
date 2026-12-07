@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import places from '../data/places.json'
+import { places } from '../lib/plan'
 import { setItem, val } from '../lib/store'
 import { dots, fmtMin } from '../lib/util'
 import { wazeUrl } from '../lib/geo'

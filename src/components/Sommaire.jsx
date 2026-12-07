@@ -1,6 +1,5 @@
-import { useMemo, useRef, useState } from 'react'
-import days from '../data/days'
-import places from '../data/places.json'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { days, places, hasCoords, basesOf, planVersion } from '../lib/plan'
 import { val } from '../lib/store'
 import { LAND, X, Y, pointsOf, fitBox } from '../lib/geo'
 import { dayDate, fmtDate, fmtMin, todayIndex } from '../lib/util'
@@ -21,10 +20,11 @@ function driveMinutes(s) {
 
 function PanZoomMap({ onPick, selected, doneIds }) {
   const full = useMemo(() => {
-    const coords = [...days.flatMap((d) => d.path), ...Object.values(places).map((p) => [p.lon, p.lat])]
+    const coords = [...days.flatMap((d) => d.path), ...Object.values(places).filter(hasCoords).map((p) => [p.lon, p.lat])]
     return fitBox(coords, 12)
-  }, [])
+  }, [planVersion()]) // eslint-disable-line react-hooks/exhaustive-deps
   const [box, setBox] = useState(full)
+  useEffect(() => setBox(full), [full])
   const svgRef = useRef(null)
   const ptrs = useRef(new Map())
   const last = useRef(null)
@@ -75,7 +75,7 @@ function PanZoomMap({ onPick, selected, doneIds }) {
 
   const k = box.w / 800
   const zoomed = box.w < full.w * 0.55
-  const ids = Object.keys(places)
+  const ids = Object.keys(places).filter((id) => hasCoords(places[id]))
 
   return (
     <div className="mapwrap ovmap">
@@ -135,7 +135,7 @@ export default function Sommaire({ state, onGoDay }) {
     const sites = Object.values(places).filter((p) => p.type === 'poi').length
     const steps = days.reduce((a, d) => a + d.steps.length, 0)
     return { km, drive, sites, steps }
-  }, [])
+  }, [planVersion()]) // eslint-disable-line react-hooks/exhaustive-deps
   const doneSteps = days.reduce((a, d) => a + d.steps.filter((_, i) => val(state, `done:${d.id}:${i}`, false)).length, 0)
   const doneIds = useMemo(() => {
     const set = new Set()
@@ -146,10 +146,7 @@ export default function Sommaire({ state, onGoDay }) {
   }, [state])
 
   const dStart = dayDate(start, 0), dEnd = dayDate(start, days.length - 1)
-  const bases = [['athenes', 'Athènes'], ['nauplie', 'Nauplie'], ['delphes', 'Delphes']].map(([id, name]) => {
-    const list = days.map((d, i) => [d, i]).filter(([d]) => d.night === name)
-    return { id, name, first: list[0]?.[1], last: list[list.length - 1]?.[1], nights: list.length }
-  })
+  const bases = basesOf()
   const p = sel ? places[sel] : null
   const inDays = sel ? days.map((d, i) => [d, i]).filter(([d]) => d.steps.some((s) => s.place === sel)) : []
 
