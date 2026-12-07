@@ -24,7 +24,7 @@ function initialDay(start) {
 export default function App() {
   const state = useStore()
   const start = val(state, 'start', '')
-  const [view, setView] = useState('jour')
+  const [view, setView] = useState('sommaire')
   const [dayIndex, setDayIndex] = useState(() => initialDay(start))
   const [open, setOpen] = useState(-1)
   const [syncStatus, setSyncStatus] = useState('off')
@@ -43,7 +43,7 @@ export default function App() {
     history.replaceState(null, '', '#' + day.id)
     try { localStorage.setItem('greece-cockpit-day', String(dayIndex)) } catch { /* ignoré */ }
     tabsRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' })
-  }, [dayIndex, day.id])
+  }, [dayIndex, day.id, view])
 
   const isDone = (i) => !!val(state, `done:${day.id}:${i}`, false)
   const nextIndex = day.steps.findIndex((s, i) => s.place && !isDone(i))
@@ -69,7 +69,7 @@ export default function App() {
     <>
       <header className="top">
         <div className="row"><h1>Grèce en famille</h1><small>Fin avril · 8 jours · 3 bases</small></div>
-        <nav className="tabs" ref={tabsRef} role="tablist" aria-label="Jours du voyage">
+        {view === 'jour' && <nav className="tabs" ref={tabsRef} role="tablist" aria-label="Jours du voyage">
           {days.map((d, i) => {
             const date = dayDate(start, i)
             return (
@@ -78,7 +78,7 @@ export default function App() {
               </button>
             )
           })}
-        </nav>
+        </nav>}
       </header>
 
       <main className="wrap">
@@ -134,7 +134,7 @@ export default function App() {
       </main>
 
       <nav className="bar" aria-label="Sections">
-        {[['jour', 'Jour'], ['sommaire', 'Sommaire'], ['carnet', 'Carnet'], ['reglages', 'Réglages']].map(([v, l]) => (
+        {[['sommaire', 'Sommaire'], ['jour', 'Jour'], ['carnet', 'Carnet'], ['reglages', 'Réglages']].map(([v, l]) => (
           <button key={v} type="button" aria-current={view === v ? 'page' : undefined} onClick={() => { setView(v); window.scrollTo({ top: 0 }) }}>{l}</button>
         ))}
       </nav>
